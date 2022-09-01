@@ -1,0 +1,201 @@
+This page will be laid out in the chronological order a developer would use to implement YACL.
+
+This mod is only available for Fabric and Quilt, and these docs use Yarn mappings.
+
+## Add the dependency
+<details>
+<summary>Gradle (Groovy DSL)</summary>
+
+### 1. Add the repository
+```gradle
+repositories {
+    maven { url = "https://maven.isxander.dev/releases" }
+}
+```
+
+### 2. Depend on YetAnotherConfigLib
+```gradle
+dependencies {
+    modImplementation include("dev.isxander:yet-another-config-lib:(latest)")
+}
+```
+</details>
+<details>
+<summary>Gradle (Kotlin DSL)</summary>
+
+### 1. Add the repository
+```kt
+repositories {
+    maven("https://maven.isxander.dev/releases")
+}
+```
+
+### 2. Depend on YetAnotherConfigLib
+```kts
+dependencies {
+    modImplementation(include("dev.isxander:yet-another-config-lib:(latest)")!!)
+}
+```
+</details>
+
+## Backbones of the config
+The main class that contains everything is `YetAnotherConfigLib` (how fitting!). This interface accepts a name, config categories, a save function, and an init function.
+
+YACL's API is builder based, not class based, so everything is defined inside of a method, let's pretend we have a config class, it has a save function, and a few properties, and a method called `MyConfig#createGui()`
+
+```java
+import net.minecraft.client.screen.Screen;
+
+public class MyConfig {
+    public boolean myBooleanOption = true;
+    public int myIntegerOption = 5;
+
+    public void save() { /* save your config! */ }
+
+    public Screen createGui(Screen parent) {
+        // time to use YOCL!
+    }
+}
+```
+
+But let's forget about the rest of this class for now and start constructing YetAnotherConfigLib...
+
+```java
+YetAnotherConfigLib.createBuilder()
+        .name(Text.of("Mod Name"))
+        .save(MyConfig::save)
+        .build()
+```
+
+Here you can see the general syntax for the API beginning to shape, however, this isn't very useful, let's add a category...
+
+```java
+YetAnotherConfigLib.createBuilder()
+        .title(Text.of("Mod Name"))
+        .category(ConfigCategory.createBuilder()
+                .name(Text.of("My Category")
+                .tooltip(Text.of("This displays when you hover over a category button")) // optional
+                .build())
+        .save(MyConfig::save)
+        .build()
+```
+
+Still, not very useful, but here is where it gets good! Let's forget about what we have so far and just focus on `Option`
+
+## Options
+
+Options are broken down into two main parts, a binding and a controller.
+
+### Bindings
+Bindings are simple, you *bind* a property to an interface. This provides essential functionality to query and set values in your config, there are two types of bindings you can use by default, a generic binding and a minecraft binding.
+
+#### Generic
+This is the Binding you will be using most often, it accepts a default value, a getter, and a setter, like this...
+
+```java
+Binding.generic(0 /* default value for setting */, () -> this.myBooleanSetting, newValue -> this.myBooleanSetting = newValue)
+```
+
+#### Minecraft
+You can also bind an option found in the `GameOptions` class like this
+
+```java
+Binding.minecraft(Minecraft.getInstance().gameOptions.getAutoJump())
+```
+
+### Controllers
+Controllers provide YACL a graphical widget to display and for users to interact with, this functionality has been completely separated from the Option itself so you can define multiple ways of displaying the same datatype.
+
+By default there are only a handful of controllers available, but it is super easy to add another controller (later in the wiki) and covers the basics, booleans, numbers and enums.
+
+#### BooleanController
+A simple controller that displays `Text` based on the state of the boolean. 
+There are a few pre-defined value formatters: `ON_OFF` (default), `TRUE_FALSE` and `YES_NO`. These can be found in the class.
+
+```java
+new BooleanController(option /* provided by builder */, BooleanController.YES_NO_FORMATTER /* default ON_OFF, optional */)
+```
+
+#### TickBoxController
+A controller that displays a tickbox, indicating true or false.
+
+```java
+new TickBoxController(option /* provided by builder */)
+```
+
+#### EnumController
+A simple controller that displays `Text` based on the name of the enum constant (this can be customised).
+By default, this controller first looks to see if the enum implements `NameableEnum`, which provides a `Text`, falling back on `Enum#name()`
+
+```java
+new EnumController(option /* provided by builder */, MyEnum.class, enumConstant -> Text.of(enumConstant.name()) /* optional */)
+```
+
+#### SliderController
+There is a slider controller for every common number datatype:
+- `IntegerSliderController`
+- `FloatSliderController`
+- `DoubleSliderController`
+- `LongSliderController`
+
+These sliders accept a minimum value, a maximum value and an interval (slider increment) and optionally a value formatter.
+By default, doubles format to two decimal places, floats one, and all 4 are separated with commas every 3 digits. (again, can be customized)
+
+In this example, I chose to use an integer but all are the same.
+```java
+new IntegerSliderController(option /* provided by builder */, 0 /* min */, 10 /* max */, 1 /* interval */)
+```
+
+### Building an option
+Here you can see a basic example of an option. Please note that there is a shorthand function for `Binding.generic` being used [(see here)](#generic)
+
+```java
+Option.createBuilder(boolean.class)
+        .name(Text.of("My Boolean Option"))
+        .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
+        .binding(
+                true, // default
+                () -> this.myBooleanOption, // getter
+                newValue -> this.myBooleanOption = newValue // setter
+         )
+         .controller(BooleanController::new)
+        .build()
+```
+
+## All together!
+That's all you need to know to build YetAnotherConfigLib, let's put everything together!
+
+```java
+import net.minecraft.client.screen.Screen;
+
+public class MyConfig {
+    public boolean myBooleanOption = true;
+    public int myIntegerOption = 5;
+
+    public void save() { /* save your config! */ }
+
+    public Screen createGui(Screen parent) {
+        YetAnotherConfigLib.createBuilder()
+                .title(Text.of("Mod Name"))
+                .category(ConfigCategory.createBuilder()
+                        .name(Text.of("My Category")
+                        .tooltip(Text.of("This displays when you hover over a category button")) // optional
+                        .option(Option.createBuilder(boolean.class)
+                                .name(Text.of("My Boolean Option"))
+                                .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
+                                .binding(
+                                        true, // default
+                                        () -> this.myBooleanOption, // getter
+                                        newValue -> this.myBooleanOption = newValue // setter
+                                 )
+                                .controller(BooleanController::new)
+                                .build()
+                        .build())
+                .save(MyConfig::save)
+                .build()
+                .generateScreen(parent);
+    }
+}
+```
+
+Make sure you notice the last line where a `Screen` is generated.
