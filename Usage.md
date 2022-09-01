@@ -1,4 +1,6 @@
 ## Notes
+A few things to clear up before we get started...
+
 - This page will be laid out in the chronological order a developer would use to implement YACL.
 - This mod is only available for Fabric and Quilt.
 - All code examples presume you use Yarn mappings.
