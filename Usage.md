@@ -1,6 +1,8 @@
-This page will be laid out in the chronological order a developer would use to implement YACL.
-
-This mod is only available for Fabric and Quilt, and these docs use Yarn mappings.
+## Notes
+- This page will be laid out in the chronological order a developer would use to implement YACL.
+- This mod is only available for Fabric and Quilt.
+- All code examples presume you use Yarn mappings.
+- You must have basic/intermediate Java knowledge.
 
 ## Add the dependency
 <details>
