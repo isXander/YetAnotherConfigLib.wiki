@@ -51,8 +51,8 @@ YACL's API is builder based, not class based, so everything is defined inside of
 import net.minecraft.client.screen.Screen;
 
 public class MyConfig {
-    public boolean myBooleanOption = true;
-    public int myIntegerOption = 5;
+    public boolean booleanToggle = true;
+    public int intSlider = 5;
 
     public void save() { /* save your config! */ }
 
@@ -97,7 +97,7 @@ Bindings are simple, you *bind* a property to an interface. This provides essent
 This is the Binding you will be using most often, it accepts a default value, a getter, and a setter, like this...
 
 ```java
-Binding.generic(0 /* default value for setting */, () -> this.myBooleanSetting, newValue -> this.myBooleanSetting = newValue)
+Binding.generic(0 /* default value for setting */, () -> this.booleanToggle, newValue -> this.booleanToggle = newValue)
 ```
 
 #### Minecraft
@@ -159,8 +159,8 @@ Option.createBuilder(boolean.class)
         .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
         .binding(
                 true, // default
-                () -> this.myBooleanOption, // getter
-                newValue -> this.myBooleanOption = newValue // setter
+                () -> this.booleanToggle, // getter
+                newValue -> this.booleanToggle = newValue // setter
          )
          .controller(BooleanController::new)
         .build()
@@ -173,8 +173,8 @@ That's all you need to know to build YetAnotherConfigLib, let's put everything t
 import net.minecraft.client.screen.Screen;
 
 public class MyConfig {
-    public boolean myBooleanOption = true;
-    public int myIntegerOption = 5;
+    public boolean booleanToggle = true;
+    public int intSlider = 5;
 
     public void save() { /* save your config! */ }
 
@@ -182,18 +182,18 @@ public class MyConfig {
         YetAnotherConfigLib.createBuilder()
                 .title(Text.of("Mod Name"))
                 .category(ConfigCategory.createBuilder()
-                        .name(Text.of("My Category")
+                        .name(Text.of("My Category"))
                         .tooltip(Text.of("This displays when you hover over a category button")) // optional
                         .option(Option.createBuilder(boolean.class)
                                 .name(Text.of("My Boolean Option"))
                                 .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
                                 .binding(
                                         true, // default
-                                        () -> this.myBooleanOption, // getter
-                                        newValue -> this.myBooleanOption = newValue // setter
+                                        () -> this.booleanToggle, // getter
+                                        newValue -> this.booleanToggle = newValue // setter
                                  )
                                 .controller(BooleanController::new)
-                                .build()
+                                .build())
                         .build())
                 .save(MyConfig::save)
                 .build()
@@ -203,3 +203,34 @@ public class MyConfig {
 ```
 
 Make sure you notice the last line where a `Screen` is generated.
+
+![image](https://user-images.githubusercontent.com/43245524/188089592-1f3262b2-7a12-4a95-ab29-e965fa024762.png)
+
+## Advanced features
+### Option Groups
+Instead of just adding an option to a category, you can also add groups to a category. Groups act much like subcategories, they are displayed as a separator in the option list. They also don't need to be named and just be used as a spacer.
+
+```java
+ConfigCategory.createBuilder()
+        .name(Text.of("My Category"))
+        .tooltip(Text.of("This displays when you hover over a category button")) // optional
+        .group(OptionGroup.createBuilder()
+                .name(Text.of("Option Group"))
+                .option(Option.createBuilder(boolean.class)
+                        .name(Text.of("My Boolean Option"))
+                        .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
+                        .binding(
+                                true, // default
+                                () -> this.booleanToggle, // getter
+                                newValue -> this.booleanToggle = newValue // setter
+                        )
+                        .controller(BooleanController::new)
+                        .build())
+                .build())
+        .build()
+```
+
+So, if we look at this in-game...
+
+![image](https://user-images.githubusercontent.com/43245524/188092999-1c7fa00e-9721-407a-b96e-850c895f13da.png)
+
