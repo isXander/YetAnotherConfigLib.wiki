@@ -1,5 +1,5 @@
 # Why does this exist?
-I wish to fill a hole in this area of Fabric modding. I'm going to make a list outlining why all the other main config libraries don't really achieve anything.
+I wish to fill a hole in this area of Fabric modding. I'm going to make a list outlining why all the other main config libraries don't really achieve what I want from them.
 
 - [Cloth Config](https://github.com/shedaniel/cloth-config) - **It's stale.** The developer of cloth has clarified that they are likely not going to add any more features. They don't want to touch it.
 - [SpruceUI](https://github.com/LambdAurora/SpruceUI) - **It isn't designed for configuration.** In this essence the design feels cluttered. Further details available in [this issue](https://github.com/isXander/Zoomify/issues/85)
