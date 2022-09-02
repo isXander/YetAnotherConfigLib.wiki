@@ -143,7 +143,7 @@ There is a slider controller for every common number datatype:
 - `LongSliderController`
 
 These sliders accept a minimum value, a maximum value and an interval (slider increment) and optionally a value formatter.
-By default, doubles format to two decimal places, floats one, and all 4 are separated with commas every 3 digits. (again, can be customized)
+By default, doubles format to two decimal places, floats one, and all four are separated with commas every three digits. (again, can be customized)
 
 In this example, I chose to use an integer but all are the same.
 ```java
