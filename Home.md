@@ -15,3 +15,6 @@ YACL has the favour of hindsight. Whilst developing this fresh library, I can ma
 - **It's lightweight.** YACL leaves managing your config up to you, it doesn't contain an alternative to [AutoConfig](https://shedaniel.gitbook.io/cloth-config/auto-config) or similar. (Can be paired with my other library, [Settxi](https://github.com/isXander/Settxi), for this feature)
 - **Easy API.** YACL takes inspiration from [Sodium](https://github.com/CaffeineMC/sodium-fabric)'s internal configuration library.
 - **It is styled to fit in Minecraft.** YACL's GUI is designed to fit right in.
+
+# How do I use it?
+Go to the [usage page](Usage) for instructions!
