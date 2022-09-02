@@ -249,7 +249,7 @@ A thing I noticed while using other config libraries is that it is way too hard 
 ButtonOption.createBuilder()
         .name(Text.of("Pressable Button"))
         .tooltip(Text.of("This is so easy!")) // optional
-        .action(() -> {
+        .action(yaclScreen -> {
             System.out.println("Button has been pressed!");
         })
         .controller(ActionController::new)
