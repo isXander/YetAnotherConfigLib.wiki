@@ -101,7 +101,7 @@ Binding.generic(0 /* default value for setting */, () -> this.booleanToggle, new
 ```
 
 #### Minecraft
-You can also bind an option found in the `GameOptions` class like this
+You can also bind an option found in the `GameOptions` class like this...
 
 ```java
 Binding.minecraft(Minecraft.getInstance().gameOptions.getAutoJump())
