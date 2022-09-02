@@ -150,6 +150,14 @@ In this example, I chose to use an integer but all are the same.
 new IntegerSliderController(option /* provided by builder */, 0 /* min */, 10 /* max */, 1 /* interval */)
 ```
 
+#### ActionController
+Simply displays some text on the right and executes the [ButtonOption](#button-options) action on press.
+By default, the text reads `EXECUTE` but this can be customized.
+
+```java
+new ActionController(option /* provided by builder */, Text.of("Run") /* optional */)
+```
+
 ### Building an option
 Here you can see a basic example of an option. Please note that there is a shorthand function for `Binding.generic` being used [(see here)](#generic)
 
@@ -204,7 +212,7 @@ public class MyConfig {
 
 Make sure you notice the last line where a `Screen` is generated.
 
-![image](https://user-images.githubusercontent.com/43245524/188089592-1f3262b2-7a12-4a95-ab29-e965fa024762.png)
+![basic example](https://user-images.githubusercontent.com/43245524/188089592-1f3262b2-7a12-4a95-ab29-e965fa024762.png)
 
 ## Advanced features
 ### Option Groups
@@ -232,5 +240,21 @@ ConfigCategory.createBuilder()
 
 So, if we look at this in-game...
 
-![image](https://user-images.githubusercontent.com/43245524/188092999-1c7fa00e-9721-407a-b96e-850c895f13da.png)
+![option group example](https://user-images.githubusercontent.com/43245524/188092999-1c7fa00e-9721-407a-b96e-850c895f13da.png)
+
+### Button "Options"
+A thing I noticed while using other config libraries is that it is way too hard to just make a custom button that a user can press next to all the other options, so I made it super easy! This time, you don't need a binding! See [here](#actioncontroller) about how to customize the action controller text.
+
+```java
+ButtonOption.createBuilder()
+        .name(Text.of("Pressable Button"))
+        .tooltip(Text.of("This is so easy!")) // optional
+        .action(() -> {
+            System.out.println("Button has been pressed!");
+        })
+        .controller(ActionController::new)
+        .build()
+``` 
+
+![button option](https://user-images.githubusercontent.com/43245524/188097468-326d3a56-bed7-43bb-91f2-0fcc449313cf.png)
 
