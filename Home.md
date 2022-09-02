@@ -17,4 +17,4 @@ YACL has the favour of hindsight. Whilst developing this fresh library, I can ma
 - **It is styled to fit in Minecraft.** YACL's GUI is designed to fit right in.
 
 # How do I use it?
-Go to the [usage page](Usage) for instructions!
+Go to the [[usage page|Usage]] for instructions!
