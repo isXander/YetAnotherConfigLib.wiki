@@ -214,7 +214,7 @@ public class MyConfig {
 
 Make sure you notice the last line where a `Screen` is generated.
 
-![basic example](https://user-images.githubusercontent.com/43245524/188089592-1f3262b2-7a12-4a95-ab29-e965fa024762.png)
+![basic example](https://user-images.githubusercontent.com/43245524/188279998-f099337e-d5ca-4142-ad29-7876b79d1d25.png)
 
 ## Advanced features
 ### Option Groups
@@ -243,7 +243,7 @@ ConfigCategory.createBuilder()
 
 So, if we look at this in-game...
 
-![option group example](https://user-images.githubusercontent.com/43245524/188092999-1c7fa00e-9721-407a-b96e-850c895f13da.png)
+![option group example](https://user-images.githubusercontent.com/43245524/188280006-74aa192b-cdf5-496d-8f6e-d891e2f45b5d.png)
 
 ### Button "Options"
 A thing I noticed while using other config libraries is that it is way too hard to just make a custom button that a user can press next to all the other options, so I made it super easy! This time, you don't need a binding! See [here](#actioncontroller) about how to customize the action controller text.
