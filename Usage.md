@@ -224,6 +224,7 @@ ConfigCategory.createBuilder()
         .tooltip(Text.of("This displays when you hover over a category button")) // optional
         .group(OptionGroup.createBuilder()
                 .name(Text.of("Option Group"))
+                .tooltip(Text.of("Like everything in YACL, you can have tooltips")) // optional
                 .option(Option.createBuilder(boolean.class)
                         .name(Text.of("My Boolean Option"))
                         .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
