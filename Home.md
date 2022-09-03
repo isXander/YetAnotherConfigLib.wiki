@@ -1,4 +1,5 @@
-This page will guide a developer through making a GUI using YetAnotherConfigLib
+Welcome to YACL's wiki!
+This page will guide you on how to use YACL:
 
 ## Notes
 A few things to clear up before we get started...
