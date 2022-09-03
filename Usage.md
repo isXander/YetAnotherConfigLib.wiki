@@ -1,3 +1,5 @@
+This page will guide a developer through making a GUI using YetAnotherConfigLib
+
 ## Notes
 A few things to clear up before we get started...
 
