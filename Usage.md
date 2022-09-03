@@ -134,7 +134,7 @@ A simple controller that displays `Text` based on the name of the enum constant 
 By default, this controller first looks to see if the enum implements `NameableEnum`, which provides a `Text`, falling back on `Enum#name()`
 
 ```java
-new EnumController(option /* provided by builder */, MyEnum.class, enumConstant -> Text.of(enumConstant.name()) /* optional */)
+new EnumController(option /* provided by builder */, enumConstant -> Text.of(enumConstant.name()) /* optional */)
 ```
 
 #### SliderController
