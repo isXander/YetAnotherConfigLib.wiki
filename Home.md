@@ -175,6 +175,13 @@ A custom text field implementation.
 new StringController(option /* provided by builder */)
 ```
 
+#### ColorController
+A hex color field with a color preview.
+
+```java
+new ColorController(option /* provided by builder */, allowAlpha /* default false */)
+```
+
 #### LabelController
 Renders some `Text`, should be used with [an immutable binding](#immutable).
 
