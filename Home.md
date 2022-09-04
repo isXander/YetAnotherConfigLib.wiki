@@ -110,6 +110,9 @@ You can also bind an option found in the `GameOptions` class like this...
 Binding.minecraft(Minecraft.getInstance().gameOptions.getAutoJump())
 ```
 
+#### Immutable
+There is also an option to make a binding immutable (cannot be changed). This may be useful for [labels](#labelcontroller)
+
 ### Controllers
 Controllers provide YACL a graphical widget to display and for users to interact with, this functionality has been completely separated from the Option itself so you can define multiple ways of displaying the same datatype.
 
@@ -159,6 +162,20 @@ By default, the text reads `EXECUTE` but this can be customized.
 
 ```java
 new ActionController(option /* provided by builder */, Text.of("Run") /* optional */)
+```
+
+#### StringController
+A custom text field implementation.
+
+```java
+new StringController(option /* provided by builder */)
+```
+
+#### LabelController
+Renders some `Text`, should be used with [an immutable binding](#immutable).
+
+```java
+new LabelController(option /* provided by builder */)
 ```
 
 ### Building an option
@@ -219,7 +236,7 @@ Make sure you notice the last line where a `Screen` is generated.
 
 ## Advanced features
 ### Option Groups
-Instead of just adding an option to a category, you can also add groups to a category. Groups act much like subcategories, they are displayed as a separator in the option list. They also don't need to be named and just be used as a spacer.
+Instead of just adding an option to a category, you can also add groups to a category. Groups act much like subcategories, they are displayed as a separator in the option list. They also don't need to be named and just be used as a spacer. You can also set them to be collapsed by default if there are too many.
 
 ```java
 ConfigCategory.createBuilder()
@@ -228,6 +245,7 @@ ConfigCategory.createBuilder()
         .group(OptionGroup.createBuilder()
                 .name(Text.of("Option Group"))
                 .tooltip(Text.of("Like everything in YACL, you can have tooltips")) // optional
+                .collapsed(true) // optional, default false
                 .option(Option.createBuilder(boolean.class)
                         .name(Text.of("My Boolean Option"))
                         .tooltip(Text.of("This option displays the basic capabilities of YetAnotherConfigLib")) // optional
