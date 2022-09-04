@@ -113,6 +113,10 @@ Binding.minecraft(Minecraft.getInstance().gameOptions.getAutoJump())
 #### Immutable
 There is also an option to make a binding immutable (cannot be changed). This may be useful for [labels](#labelcontroller)
 
+```java
+Binding.immutable(value)
+```
+
 ### Controllers
 Controllers provide YACL a graphical widget to display and for users to interact with, this functionality has been completely separated from the Option itself so you can define multiple ways of displaying the same datatype.
 
