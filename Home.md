@@ -23,7 +23,7 @@ repositories {
 ### 2. Depend on YetAnotherConfigLib
 ```gradle
 dependencies {
-    modImplementation include("dev.isxander:yet-another-config-lib:(latest)")
+    modImplementation "dev.isxander:yet-another-config-lib:(latest)"
 }
 ```
 </details>
@@ -40,7 +40,7 @@ repositories {
 ### 2. Depend on YetAnotherConfigLib
 ```kts
 dependencies {
-    modImplementation(include("dev.isxander:yet-another-config-lib:(latest)")!!)
+    modImplementation("dev.isxander:yet-another-config-lib:(latest)")
 }
 ```
 </details>
