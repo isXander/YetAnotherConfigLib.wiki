@@ -201,7 +201,7 @@ Option.createBuilder(boolean.class)
                 () -> this.booleanToggle, // getter
                 newValue -> this.booleanToggle = newValue // setter
          )
-         .controller(BooleanController::new)
+        .controller(BooleanController::new)
         .build()
 ```
 
@@ -274,6 +274,25 @@ ConfigCategory.createBuilder()
 So, if we look at this in-game...
 
 ![option group example](https://user-images.githubusercontent.com/43245524/188280006-74aa192b-cdf5-496d-8f6e-d891e2f45b5d.png)
+
+### Option Flags
+Options can be marked with flags that have an associated runnable that is ran when the option is saved. Can be used to reload chunks, require a restart etc.
+
+There are some builtin flags to use which are listed below:
+- `OptionFlag.GAME_RESTART` - Opens a `Screen` asking the user to restart Minecraft
+- `OptionFlag.RELOAD_CHUNKS` - Reloads the world renderer
+- `OptionFlag.WORLD_RENDER_UPDATE` - Rebuilds terrain
+- `OptionFlag.ASSET_RELOAD` - Reloads all assets
+
+```java
+Option.createBuilder(boolean.class)
+        /* option things */
+        .flag(OptionFlag.GAME_RESTART)
+        .build()
+```
+
+Please note if you are to use the same custom flag more than once it should be defined as a field or an interface, not in lambda form. This allows YACL to identify them as the same so they are only ran once. 
+
 
 ### Button "Options"
 A thing I noticed while using other config libraries is that it is way too hard to just make a custom button that a user can press next to all the other options, so I made it super easy! This time, you don't need a binding! See [here](#actioncontroller) about how to customize the action controller text.
