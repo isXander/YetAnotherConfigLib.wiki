@@ -293,6 +293,14 @@ Option.createBuilder(boolean.class)
 
 Please note if you are to use the same custom flag more than once it should be defined as a field or an interface, not in lambda form. This allows YACL to identify them as the same so they are only ran once. 
 
+### Dynamic Tooltips
+You can also make tooltips change based on the value of the option. It is as simple as consuming the value in the builder...
+
+```java
+Option.createBuilder(boolean.class)
+        .tooltip(value -> Text.of("I now know that my option is set to " + value + "!"))
+        .build()
+```
 
 ### Button "Options"
 A thing I noticed while using other config libraries is that it is way too hard to just make a custom button that a user can press next to all the other options, so I made it super easy! This time, you don't need a binding! See [here](#actioncontroller) about how to customize the action controller text.
@@ -310,3 +318,24 @@ ButtonOption.createBuilder()
 
 ![button option](https://user-images.githubusercontent.com/43245524/188097468-326d3a56-bed7-43bb-91f2-0fcc449313cf.png)
 
+### Placeholder Categories
+Placeholder categories can be used in place of a `ConfigCategory`. Rather than changing the option list to the category's options/groups, it just opens up another `Screen`.
+
+```java
+PlaceholderCategory.createBuilder()
+        .name(Text.of("Category Name"))
+        .tooltip(Text.of("Tooltip for this category!"))
+        .screen((client, parent) -> new MyScreen(parent))
+        .build()
+```
+
+### Instant Option Application
+You can also specify options to instantly apply to their bindings as the user changes it, skipping the `Apply Changes` button altogether.
+Note that this does prevent the user from being able to undo their actions and you from using [option flags](#option-flags)
+
+```java
+Option.createBuilder(int.class)
+        /* option stuff! */
+        .instant(true)
+        .build()
+```
