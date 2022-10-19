@@ -139,10 +139,17 @@ new TickBoxController(option /* provided by builder */)
 
 #### EnumController
 A simple controller that displays `Text` based on the name of the enum constant (this can be customised).
-By default, this controller first looks to see if the enum implements `NameableEnum`, which provides a `Text`, falling back on `Enum#name()`
+By default, this controller first looks to see if the enum implements `NameableEnum`, which provides a `Text`, falling back on `Enum#toString()`
 
 ```java
-new EnumController(option /* provided by builder */, enumConstant -> Text.of(enumConstant.name()) /* optional */)
+new EnumController(option /* provided by builder */, enumConstant -> Text.of(enumConstant.toString()) /* optional */)
+```
+
+#### CyclingListController
+Any `Iterable` can be passed to this controller. It behaves just like `EnumController` and can be cycled with a click.
+
+```java
+new CyclingListController(option /* provided by builder */, List.of("A", "B", "C"), entry -> entry.toLowerCase() /* optional */)
 ```
 
 #### SliderController
@@ -183,7 +190,7 @@ new ColorController(option /* provided by builder */, allowAlpha /* default fals
 ```
 
 #### LabelController
-Renders some `Text`, should be used with [an immutable binding](#immutable).
+Renders some `Text`, should be used with [an immutable binding](#immutable). Allows user to click on styled text or hover like in the chat.
 
 ```java
 new LabelController(option /* provided by builder */)
@@ -274,6 +281,20 @@ ConfigCategory.createBuilder()
 So, if we look at this in-game...
 
 ![option group example](https://user-images.githubusercontent.com/43245524/188280006-74aa192b-cdf5-496d-8f6e-d891e2f45b5d.png)
+
+### Available Flag
+You can mark options as unavailable on build to prevent changing the value.
+
+```java
+Option.createBuilder(boolean.class)
+        /* option things */
+        .available(false)
+        .build()
+```
+
+Additionally, you can modify this value after building the option with `option.setAvailable(false)`. You can do this while the user is in the UI and it will dynamically change.
+
+![](https://i.imgur.com/CzVtXpG.png)
 
 ### Option Flags
 Options can be marked with flags that have an associated runnable that is ran when the option is saved. Can be used to reload chunks, require a restart etc.
