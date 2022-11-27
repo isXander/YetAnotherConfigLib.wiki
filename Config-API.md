@@ -13,7 +13,7 @@ First, let's make a config data class.
 
 ```java
 public class MyConfig {
-    public boolean myOption = true;
+    @ConfigEntry public boolean myOption = true;
 }
 ```
 Let's leave this for now, and come back to it later.
