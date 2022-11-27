@@ -36,7 +36,13 @@ You can load your config with `configInstance.load()` and save it with `configIn
 The fun doesn't stop there, there is also a utility method to help building `YetAnotherConfigLib` instances, (see the [main wiki page](https://github.com/isXander/YetAnotherConfigLib/wiki/home) for more details).
 
 ```java
-configInstance.buildConfig((config, builder) -> /* return the builder here */)
+configInstance.buildConfig((configInstance, builder) -> /* return the builder here */)
+```
+
+**NOTE: In 1.19.3 versions of YACL, the above has changed to the following:**
+
+```java
+YetAnotherConfigLib.create(configInstance, (defaults, config, builder) -> /* return the builder here */)
 ```
 
 This method is useful because it does a few things:
