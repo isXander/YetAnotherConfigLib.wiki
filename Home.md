@@ -282,6 +282,21 @@ So, if we look at this in-game...
 
 ![option group example](https://user-images.githubusercontent.com/43245524/188280006-74aa192b-cdf5-496d-8f6e-d891e2f45b5d.png)
 
+### Lists
+There is another type of option called a `ListOption`. It works with all controllers and all list types that has a controller type for it. 
+Lists take a hybrid form of [option groups](#option-groups) and a regular option, and such you add lists with `.group()`, NOT `.option()`.
+
+You can minimize like a group and add flags like an option, it's both! Lists require an initial value for when users add another entry.
+
+```java
+ListOption.createBuilder(String.class)
+    .name(Text.of("List Option"))
+    .binding(/* gets and sets a List, requires list field to be not final, does not manipulate the list */)
+    .controller(StringController::new) // usual controllers, passed to every entry
+    .initial("") // when adding a new entry to the list, this is the initial value it has
+    .build()
+```
+
 ### Available Flag
 You can mark options as unavailable on build to prevent changing the value.
 
