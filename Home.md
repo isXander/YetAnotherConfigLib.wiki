@@ -297,6 +297,8 @@ ListOption.createBuilder(String.class)
     .build()
 ```
 
+![list example](https://user-images.githubusercontent.com/43245524/206925713-115d5737-19c5-4469-894c-710f6fc271cd.png)
+
 ### Available Flag
 You can mark options as unavailable on build to prevent changing the value.
 
