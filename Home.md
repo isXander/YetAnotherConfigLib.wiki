@@ -45,6 +45,9 @@ dependencies {
 ```
 </details>
 
+## A quick overview
+For people who just want to skip to the full example, [click here](#all-together)
+
 ## Backbones of the config
 The main class that contains everything is `YetAnotherConfigLib` (how fitting!). This interface accepts a name, config categories, a save function, and an init function.
 
