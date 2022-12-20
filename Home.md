@@ -1,3 +1,4 @@
+# WIKI HAS BEEN MOVED TO [HERE](https://docs.isxander.dev/yet-another-config-lib)
 Welcome to YACL's wiki!
 This page will guide you on how to use YACL:
 
